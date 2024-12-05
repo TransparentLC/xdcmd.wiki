@@ -858,6 +858,7 @@
 ### 其他的说明
 
 * 即使已经使用这个订阅 ID 订阅过某个串，再次订阅时仍然会提示订阅成功。并没有办法获取某个串是否已经订阅过。
+* 把 `uuid` 和 `tid` 写到 URL 参数或者载荷里都可以，如果都写到 URL 参数的话使用 GET 也可以。
 
 ## 取消订阅
 
@@ -892,6 +893,51 @@
 ### 其他的说明
 
 * 即使并没有使用这个订阅 ID 订阅过某个串或串本身不存在，取消订阅时仍然会提示取消订阅成功。
+
+## 获取最近发的串
+
+`GET /getLastPost`
+
+### 返回的数据
+
+#### 请求成功
+
+| 名称 | 类型 | 说明 |
+| --- | --- | --- |
+| `id` | Number | 串的 ID |
+| `resto` | Number | 回复的串的 ID，如果是发新的串则为 0 |
+| `now` | String | 参见“查看版面”，不再重复 |
+| `user_hash` | String |  |
+| `email` | String | |
+| `title` | String |  |
+| `content` | String |  |
+| `sage` | Number |  |
+| `admin` | Number |  |
+
+<details>
+
+<summary>JSON 响应内容示例</summary>
+
+```json
+{
+    "id": 64599685,
+    "resto": 64596190,
+    "now": "2024-12-05(四)17:17:07",
+    "user_hash": "bRRnPeX",
+    "name": "无名氏",
+    "email": "",
+    "title": "无标题",
+    "content": "test",
+    "sage": 0,
+    "admin": 0
+}
+```
+
+</details>
+
+### 其他的说明
+
+* 只能在发串/回复后的大约 3 秒内从这个 API 查到数据，否则会返回 `[]`。
 
 ## 查看匿名版公告
 
